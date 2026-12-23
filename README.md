@@ -48,7 +48,7 @@ University of Zurich
   # flash attention
   pip install git+https://github.com/Dao-AILab/flash-attention.git
   ```
-- PointROPE. Modify the ```all_cuda_archs``` in ```libs/pointrope/setup.py``` to your GPU arch, e.g. 8.6: GeForce RTX 3090; 9.0: NVIDIA H100; more info: https://developer.nvidia.com/cuda/gpus
+- PointROPE. Compile the CUDA implementation of PointROPE:
   ```shell
   cd libs/pointrope
   python setup.py install
@@ -122,15 +122,14 @@ University of Zurich
     ```
 
 ### Use LitePT in Your Own Project
-To simplify integrating LitePT into your own projects, we provide a standalone implementation of LitePT. To include LitePT in your codebase, copy the directories ```LitePT/litept``` and ```LitePT/libs/pointrope``` into your project, arranging them as shown below:
+To simplify integrating LitePT into your own projects, we provide a standalone implementation of LitePT. To include LitePT in your codebase, copy the directory ```LitePT/litept``` into your project:
 
 ```
 Your_project/
 └── .../
-    └── LitePT/
-        ├── litept/
-        └── libs/pointrope
+    └── litept/
 ```
+The standalone model uses the CUDA implementation of PointROPE if it is installed in your environment (see [Environment](#environment)), and otherwise falls back to the built-in PyTorch implementation.
 We also provide a ```demo_use.py``` script that illustrates how to use the standalone LitePT with an example point cloud input.
 
 ### Data
